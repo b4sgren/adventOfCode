@@ -41,13 +41,9 @@ def part2(filename):
             if terrain == '.':
                 continue
             diff_c = num_cols - col
-            for i in range(1, min(diff_r, diff_c)):
-                # Grid aligned squares
-                if terrain == map[row][col+i] and terrain == map[row+i][col] and terrain == map[row+i][col+i]:
-                    num_squares += 1
             # Non-grid aligned squares
             for i in range(2, num_rows): # these bounds don't work for the rotated squares. maybel cols-1 if not square
-                for j in range(1, i):
+                for j in range(0, i):
                     r1 = row + j
                     c1 = col + (i-j)
                     r2 = r1 + (i-j)
