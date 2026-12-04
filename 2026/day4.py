@@ -33,12 +33,20 @@ def part1(filename):
     for sequence in data:
         sequence = list(sequence)[:-1]
         min_instructions = findMinInstructions(sequence)
-        print(sequence, min_instructions)
         num_instructions += min_instructions
 
     print("Total: ", num_instructions)
 
     
+def part2(filename):
+    with open(filename, 'r') as f:
+        data = f.readlines()
+    sequence = []
+    for line in data:
+        sequence.extend(list(line)[:-1])
+
+    num_instructions = findMinInstructions(sequence)
+    print("Total: ", num_instructions)
 
 def main(filename):
     if len(filename) == 0:
@@ -46,7 +54,7 @@ def main(filename):
         return
     
     part1(filename)
-    # part2(filename)
+    part2(filename)
 
 if __name__=="__main__":
     main(sys.argv[1])
