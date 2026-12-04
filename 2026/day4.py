@@ -15,7 +15,7 @@ def findMinInstructions(sequence):
         while id < len(sequence):
             if temp_sequence[sub_sequence_id] == '?':
                 temp_sequence[sub_sequence_id] = sequence[id]
-            if sub_sequence[sub_sequence_id] != sequence[id] or sequence[id] == '?':
+            if temp_sequence[sub_sequence_id] != sequence[id] and sequence[id] != '?':
                 is_valid = False
                 break
             id += 1
